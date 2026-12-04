@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import WebsiteSchema from "@/components/seo/WebsiteSchema";
+
 const siteUrl = "https://www.handngo.org";
 
 export const metadata: Metadata = {
@@ -93,6 +95,10 @@ export const metadata: Metadata = {
   },
 
   manifest: "/site.webmanifest",
+
+  verification: {
+    google: "HRsMvGzztiJbz2aW1vQEZ7ZM8gE7330w042OtnpA4k4",
+  },
 };
 
 export default function RootLayout({
@@ -102,11 +108,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-    <meta name="google-site-verification" content="HRsMvGzztiJbz2aW1vQEZ7ZM8gE7330w042OtnpA4k4" />
       <body>
         <OrganizationSchema />
         <WebsiteSchema />
         {children}
+        <Script
+          async
+          src="https://googlesyndication.com"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
