@@ -112,12 +112,14 @@ export default function RootLayout({
         <OrganizationSchema />
         <WebsiteSchema />
         {children}
-        <Script
+        {/* <Script
           async
           src="https://googlesyndication.com"
           crossOrigin="anonymous"
           strategy="afterInteractive"
-        />
+        /> */}
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251062339725063"
+          crossOrigin="anonymous"></script>
       </body>
     </html>
   );
