@@ -1,118 +1,97 @@
-'use client'
-
-import { useState } from 'react'
+import Link from 'next/link'
 import FloatingNavbar from '@/components/ui/FloatingNavbar'
 import Footer from '@/components/ui/Footer'
 import PageHero from '@/components/ui/PageHero'
 import TeamSection from '@/components/ui/Team'
-import StatsSection from '@/components/ui/Stats'
-import { Target, Eye } from 'lucide-react'
-import MissionVisionModal from '@/components/ui/MissionVisionModal'
+import ApproachSection from '@/components/ui/Stats'
 import ImageGallery from '@/components/ui/ImageGallery'
 
+const programs = [
+  { title: 'Livelihood skills', description: "Tailoring, handicrafts, digital media, and leaf-plate making are described in HAND's supplied livelihood material.", href: '/domains/livelihood' },
+  { title: 'Education', description: 'The supplied education material covers learning support, digital learning, adolescence education, STEM, and spoken English.', href: '/domains/education' },
+  { title: 'Climate and environment', description: 'HAND describes eco-friendly leaf plates as a way to connect sustainable practices and livelihood skills.', href: '/domains/climate-change' },
+]
+
 export default function AboutUs() {
-  const [selected, setSelected] = useState<any>(null)
-
-  const missionVision = [
-    {
-      icon: Target,
-      title: 'Our Mission',
-      image: '/ourwork/grid3.png',
-      text: 'To empower vulnerable communities by creating sustainable livelihood opportunities and advancing climate resilience for a self-reliant and sustainable future.',
-      content: [
-        'HAND works to create long-term opportunities for rural communities through sustainable development initiatives that improve livelihoods, education, healthcare, and environmental conservation.',
-        'We collaborate with local governments, corporate partners, volunteers, and community leaders to ensure every program is practical, measurable, and community-driven.',
-        'By promoting climate-smart agriculture, women empowerment, skill development, youth engagement, and natural resource conservation, we strive to build resilient communities capable of overcoming future challenges.',
-        'Every project we undertake is rooted in transparency, sustainability, and the belief that lasting development comes from empowering people rather than creating dependency.',
-      ],
-    },
-    {
-      icon: Eye,
-      title: 'Our Vision',
-      image: '/ourwork/vision.png',
-      text: 'A rural India where every community is equipped with the skills, resources, and environment needed to thrive independently and sustainably.',
-      content: [
-        'We envision a future where every village is economically resilient, environmentally sustainable, and socially inclusive.',
-        'Communities should have equal access to education, healthcare, clean water, renewable livelihoods, and opportunities that improve their quality of life.',
-        'Our vision extends beyond development, it focuses on creating ecosystems where people become self-reliant, preserve natural resources, and contribute positively to future generations.',
-        'Through innovation, partnerships, and community participation, HAND aims to become a catalyst for sustainable transformation across India.',
-      ],
-    },
-  ]
-
   return (
     <div className="w-full">
       <FloatingNavbar />
-
       <PageHero
         eyebrow="Who We Are"
         title="Human Action for"
-        titleAccent="Need &Development"
-        subtitle="A grassroots NGO driving sustainable change through livelihood, Climate Change, and community empowerment across rural India."
+        titleAccent="Need and Development"
+        subtitle="HAND works with underserved communities through skills, education, livelihoods, and climate-related initiatives."
         backgroundImage="/images/about.png"
       />
 
-      {/* Mission & Vision */}
-      <section
-        className="section-pad"
-        style={{ background: 'white' }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-          {missionVision.map((item) => (
-            <div
-              key={item.title}
-              onClick={() => setSelected(item)}
-              className="rounded-3xl p-10 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-              style={{ background: 'var(--clr-cream)' }}
-            >
-              <div
-                className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center mb-6"
-                style={{
-                  borderColor: 'var(--clr-earth)',
-                  color: 'var(--clr-earth)',
-                  background: 'rgba(89,79,63,0.05)',
-                }}
-              >
-                <item.icon size={30} strokeWidth={2} />
-              </div>
+      <main>
+        <section className="section-pad" style={{ background: 'white' }}>
+          <div className="max-w-4xl mx-auto px-6 lg:px-10">
+            <span className="eyebrow">Organization overview</span>
+            <h2 className="display-heading text-3xl md:text-4xl mt-4 mb-6">Development begins with people</h2>
+            <p className="text-gray-600 leading-relaxed mb-5">
+              HAND (Human Action for Need and Development) is a non-governmental organization whose supplied organizational material describes work in skill development, rural development, education, livelihood generation, and climate change. Its stated focus includes supporting women and young people with practical skills, knowledge, and opportunities.
+            </p>
+            <p className="text-gray-600 leading-relaxed">
+              The organization describes its approach as grassroots-driven, with community participation, capacity building, and collaboration intended to support inclusive and sustainable development.
+            </p>
+          </div>
+        </section>
 
-              <h3
-                className="font-700 text-xl mb-4"
-                style={{ color: 'var(--clr-earth)' }}
-              >
-                {item.title}
-              </h3>
-
-              <p className="text-gray-600 leading-relaxed">
-                {item.text}
+        <section className="section-pad" style={{ background: 'var(--clr-cream)' }}>
+          <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article className="rounded-3xl p-8 md:p-10 bg-white">
+              <span className="eyebrow">Our Mission</span>
+              <p className="display-heading text-2xl md:text-3xl mt-4 leading-snug">
+                To enable inclusive and sustainable development by strengthening livelihoods, fostering resilience, advancing education and health, and empowering marginalized communities to become self-reliant.
               </p>
+            </article>
+            <article className="rounded-3xl p-8 md:p-10 bg-white">
+              <span className="eyebrow">Our Vision</span>
+              <p className="display-heading text-2xl md:text-3xl mt-4 leading-snug">
+                To empower underserved communities across India through access to education, healthcare, sustainable livelihoods, and digital connectivity, supporting self-reliance and long-term development.
+              </p>
+            </article>
+          </div>
+        </section>
 
-              <button
-                className="mt-6 inline-flex items-center rounded-full px-5 py-2 text-sm font-medium transition-colors"
-                style={{
-                  background: 'var(--clr-earth)',
-                  color: '#fff',
-                }}
-              >
-                Learn More
-              </button>
+        <section className="section-pad" style={{ background: 'white' }}>
+          <div className="max-w-7xl mx-auto px-6 lg:px-10">
+            <div className="max-w-3xl mb-10">
+              <span className="eyebrow">Organizational activities</span>
+              <h2 className="display-heading text-3xl md:text-4xl mt-4">Programs described by HAND</h2>
+              <p className="text-gray-600 leading-relaxed mt-4">
+                These summaries use the program material supplied for this website. Dates, locations, participant counts, and measured results will be added when HAND provides verified records.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {programs.map((program) => (
+                <article key={program.href} className="rounded-3xl p-7" style={{ background: 'var(--clr-cream)' }}>
+                  <h3 className="font-700 text-lg mb-3" style={{ color: 'var(--clr-earth)' }}>{program.title}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{program.description}</p>
+                  <Link href={program.href} className="inline-flex mt-5 text-sm font-semibold hover:underline" style={{ color: 'var(--clr-earth)' }}>
+                    Read about this work <span aria-hidden="true" className="ml-2">→</span>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <StatsSection />
-      <ImageGallery/>
+        <ApproachSection />
+        <ImageGallery />
+        <TeamSection />
 
-      <TeamSection />
-
-      <MissionVisionModal
-        isOpen={selected !== null}
-        onClose={() => setSelected(null)}
-        title={selected?.title || ''}
-        image={selected?.image || ''}
-        content={selected?.content || []}
-      />
+        <section className="py-16 px-6" style={{ background: 'var(--clr-earth)' }}>
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="display-heading text-3xl md:text-4xl text-white mb-4">Contact HAND</h2>
+            <p className="text-white/75 leading-relaxed mb-7">Ask about current programs, partnerships, or ways to participate.</p>
+            <Link href="/contact" className="inline-flex rounded-full px-7 py-3 text-sm font-semibold text-white" style={{ background: 'var(--clr-amber)' }}>
+              Contact the organization
+            </Link>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

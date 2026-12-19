@@ -16,6 +16,8 @@ export default function Volunteer() {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', city: '', skills: '', availability: '', message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const handleChange = (field: string, value: string) => setFormData((p) => ({ ...p, [field]: value }))
 
@@ -26,8 +28,8 @@ export default function Volunteer() {
     if (!formData.email.trim()) newErrors.email = 'Required'
     if (!formData.phone.trim()) {
       newErrors.phone = 'Required'
-    } else if (!/^\d{10}$/.test(formData.phone)) {
-      newErrors.phone = 'Phone number must be exactly 10 digits'
+    } else if (!/^(?:\+?91[\s-]?)?[6-9]\d{9}$/.test(formData.phone.replace(/[\s()-]/g, ''))) {
+      newErrors.phone = 'Enter a valid Indian phone number'
     }
     if (!formData.city.trim()) newErrors.city = 'Required'
     if (!formData.skills.trim()) newErrors.skills = 'Required'
@@ -36,6 +38,8 @@ export default function Volunteer() {
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return
     try {
+      setSubmitting(true)
+      setSubmitError('')
       const res = await fetch('/api/volunteer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -45,7 +49,9 @@ export default function Volunteer() {
       if (!res.ok) throw new Error(data.message)
       setSent(true)
     } catch {
-      alert('Something went wrong. Please try again.')
+      setSubmitError('We could not send your application. Please try again or email hello@handngo.org.')
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -126,7 +132,7 @@ export default function Volunteer() {
                   <PartyPopper size={40} strokeWidth={2} />
                 </div>
                 <h3 className="font-700 text-xl mb-2" style={{ color: 'var(--clr-earth)' }}>Application Received!</h3>
-                <p className="text-gray-500 text-sm">We&apos;ll be in touch within 3–5 business days.</p>
+                <p className="text-gray-500 text-sm">Your application has been sent to HAND.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="rounded-3xl p-8 bg-white space-y-5" style={{ boxShadow: '0 4px 30px rgba(0,0,0,0.06)' }}>
@@ -139,23 +145,25 @@ export default function Volunteer() {
                   { field: 'availability', label: 'Availability *', type: 'text', placeholder: 'e.g. Weekends, Full-time' },
                 ].map((f) => (
                   <div key={f.field}>
-                    <label className="block text-xs font-600 text-gray-400 mb-1.5 uppercase tracking-wider">{f.label}</label>
-                    <input className={inputCls} style={inputSt} type={f.type} placeholder={f.placeholder}
+                    <label htmlFor={f.field} className="block text-xs font-600 text-gray-400 mb-1.5 uppercase tracking-wider">{f.label}</label>
+                    <input id={f.field} required className={inputCls} style={inputSt} type={f.type} placeholder={f.placeholder}
                       value={formData[f.field as keyof typeof formData]}
                       onChange={(e) => handleChange(f.field, e.target.value)} />
                     {errors[f.field] && <p className="text-red-500 text-xs mt-1">{errors[f.field]}</p>}
                   </div>
                 ))}
                 <div>
-                  <label className="block text-xs font-600 text-gray-400 mb-1.5 uppercase tracking-wider">Why do you want to volunteer? *</label>
-                  <textarea className={inputCls} style={{ ...inputSt, resize: 'none' }} rows={4}
+                  <label htmlFor="volunteer-message" className="block text-xs font-600 text-gray-400 mb-1.5 uppercase tracking-wider">Why do you want to volunteer? *</label>
+                  <textarea id="volunteer-message" required className={inputCls} style={{ ...inputSt, resize: 'none' }} rows={4}
                     placeholder="Tell us about your motivation..."
                     value={formData.message}
                     onChange={(e) => handleChange('message', e.target.value)} />
                   {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
                 </div>
-                <button type="submit" className="w-full py-3.5 rounded-full text-sm font-600 text-white transition-all hover:scale-105" style={{ background: 'var(--clr-earth)' }}>
-                  Submit Application →
+                {submitError && <p role="alert" className="text-sm text-red-700" aria-live="polite">{submitError}</p>}
+                <p className="text-xs text-gray-500">Your application details are sent to HAND and a Google Apps Script endpoint configured by the organization. See the <a href="/privacy-policy" className="underline">Privacy Policy</a>.</p>
+                <button type="submit" disabled={submitting} className="w-full py-3.5 rounded-full text-sm font-600 text-white transition-all hover:scale-105 disabled:opacity-60" style={{ background: 'var(--clr-earth)' }}>
+                  {submitting ? 'Sending…' : 'Submit Application →'}
                 </button>
               </form>
             )}

@@ -1,87 +1,46 @@
+const siteUrl = 'https://www.handngo.org'
+
 export default function OrganizationSchema() {
   const schema = {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-
-    "@id": "https://www.handngo.org/#organization",
-
-    name: "HAND NGO",
-
-    alternateName: "Human Action for Need and Development",
-
-    url: "https://www.handngo.org",
-
-    logo: "https://www.handngo.org/logo_bg.png",
-
-    image: "https://www.handngo.org/og-image.jpg",
-
-    description:
-      "HAND NGO empowers communities through Climate Change, education, sustainable livelihoods, women empowerment, healthcare and community development.",
-
-    email: "info@handngo.org",
-
+    '@context': 'https://schema.org',
+    '@type': 'NGO',
+    '@id': `${siteUrl}/#organization`,
+    name: 'HAND',
+    alternateName: 'Human Action for Need and Development',
+    url: siteUrl,
+    logo: `${siteUrl}/logo_bg.png`,
+    image: `${siteUrl}/og-image.png`,
+    description: 'HAND describes work in livelihood skills, education, rural development, and climate-related initiatives.',
+    email: 'hello@handngo.org',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '178, Chitrapuri Row House Road, Chitrapuri Colony',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      postalCode: '500104',
+      addressCountry: 'IN',
+    },
     sameAs: [
-      "https://www.instagram.com/handngo",
-      "https://www.linkedin.com/company/handngo",
-      "https://www.facebook.com/handngo"
+      'https://www.linkedin.com/company/hand-human-action-for-need-and-development/',
+      'https://www.instagram.com/handngo_org',
+      'https://www.youtube.com/@HANDNGO1',
     ],
-
-    knowsAbout: [
-      "Climate Change",
-      "Education",
-      "Healthcare",
-      "Women Empowerment",
-      "Community Development",
-      "Livelihood",
-      "Environmental Conservation",
-      "CSR Partnerships",
-      "Volunteering"
-    ],
-
     areaServed: {
-      "@type": "Country",
-      name: "India"
+      '@type': 'Country',
+      name: 'India',
     },
-
-    nonprofitStatus: "Nonprofit",
-
-    foundingLocation: {
-      "@type": "Place",
-      name: "Hyderabad"
-    },
-
     contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "Customer Support",
-
-      email: "info@handngo.org",
-
-      url: "https://www.handngo.org/contact",
-
-      availableLanguage: [
-        "English",
-        "Telugu"
-      ]
+      '@type': 'ContactPoint',
+      contactType: 'General information',
+      email: 'hello@handngo.org',
+      url: `${siteUrl}/contact`,
     },
-
-    potentialAction: [
-      {
-        "@type": "DonateAction",
-        target: "https://www.handngo.org/donate"
-      },
-      {
-        "@type": "JoinAction",
-        target: "https://www.handngo.org/volunteer"
-      }
-    ]
-  };
+  }
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema),
-      }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
-  );
+  )
 }

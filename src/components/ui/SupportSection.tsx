@@ -9,17 +9,17 @@ const ways = [
   {
     id: 'donate',
     icon: HeartHandshake,
-    title: 'Donate',
-    desc: 'Your contribution funds livelihood training, climate programs, and educational support for rural communities.',
-    cta: 'Donate Now',
-    href: '/donate',
+    title: 'Contribution enquiries',
+    desc: 'Contact HAND directly for current ways to support its livelihood, education, and climate-related work.',
+    cta: 'Ask HAND',
+    href: '/contact',
     image: '/images/donate.png',
   },
   {
     id: 'volunteer',
     icon: HandHeart,
     title: 'Volunteer',
-    desc: 'Share your skills and time on the ground join field programs, awareness drives, and community initiatives.',
+    desc: 'Share your skills and ask about current volunteer opportunities with HAND.',
     cta: 'Join as Volunteer',
     href: '/volunteer',
     image: '/images/volunteer.png',
@@ -28,7 +28,7 @@ const ways = [
     id: 'partner',
     icon: Building2,
     title: 'Partner',
-    desc: 'Align your CSR with grassroots impact. Co-create programs that move the needle on rural development.',
+    desc: 'Contact HAND to discuss a collaboration related to its community development work.',
     cta: 'Become a Partner',
     href: '/partners',
     image: '/images/partner.png',
@@ -108,10 +108,6 @@ export default function SupportSection() {
           ))}
         </div>
 
-        {/* Tax note */}
-        <p className="text-center text-gray-400 text-xs mt-10 tracking-wide">
-          Donations are eligible for 80G tax exemption under the Income Tax Act, India.
-        </p>
       </div >
     </section >
   )

@@ -30,7 +30,7 @@ export default function FloatingNavbar() {
         boxShadow: scrolled ? '0 1px 0 rgba(0,0,0,0.08)' : 'none',
       }}
     >
-      <nav className="max-w-7xl mx-auto px-6 lg:px-10 py-2  flex items-center justify-between">
+      <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-6 lg:px-10 py-2 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0">
           <Image
@@ -77,6 +77,14 @@ export default function FloatingNavbar() {
           </Link>
 
           <Link
+            href="/digital-udaan"
+            className="text-sm font-500 transition-colors hover:text-amber-600"
+            style={{ color: scrolled ? '#1A1A1A' : 'white' }}
+          >
+            Digital Udaan
+          </Link>
+
+          <Link
             href="/gallery"
             className="text-sm font-500 transition-colors hover:text-amber-600"
             style={{ color: scrolled ? '#1A1A1A' : 'white' }}
@@ -92,8 +100,12 @@ export default function FloatingNavbar() {
             onMouseLeave={() => setActiveDropdown(null)}
           >
             <button
+              type="button"
+              aria-expanded={activeDropdown === 'involved'}
+              aria-haspopup="true"
               className="flex items-center gap-1 text-sm font-500 transition-colors hover:text-amber-600"
               style={{ color: scrolled ? '#1A1A1A' : 'white' }}
+              onClick={() => setActiveDropdown((current) => current === 'involved' ? null : 'involved')}
             >
               Get Involved
               <ChevronDown
@@ -108,12 +120,13 @@ export default function FloatingNavbar() {
             </button>
 
             {activeDropdown === 'involved' && (
-              <div className="absolute top-full left-0 w-56 pt-2">
+              <div className="absolute top-full left-0 w-56 pt-2" role="menu">
                 <div className="bg-white rounded-xl shadow-xl border border-black/5 overflow-hidden">
                   {getInvolvedItems.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
+                      role="menuitem"
                       className="block px-4 py-3 text-sm text-gray-700 hover:bg-stone-50 hover:text-amber-600 transition-colors"
                     >
                       {item.name}
@@ -143,12 +156,16 @@ export default function FloatingNavbar() {
               color: 'white',
             }}
           >
-            Donate Now
+            Support HAND
           </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden p-2 rounded-lg transition-colors hover:bg-black/10"
           style={{ color: scrolled ? '#1A1A1A' : 'white' }}
@@ -163,12 +180,14 @@ export default function FloatingNavbar() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-black/5 px-6 py-4 space-y-3">
+        <div id="mobile-navigation" className="md:hidden bg-white border-t border-black/5 px-6 py-4 space-y-3">
           {[
             { label: 'Home', href: '/' },
             { label: 'About', href: '/about-us' },
             { label: 'Climate Change', href: '/domains/climate-change' },
             { label: 'Livelihood', href: '/domains/livelihood' },
+            { label: 'Education', href: '/domains/education' },
+            { label: 'Digital Udaan', href: '/digital-udaan' },
             { label: 'Volunteer', href: '/volunteer' },
             { label: 'Gallery', href: '/gallery' },
             { label: 'Corporate Partners', href: '/partners' },
@@ -192,7 +211,7 @@ export default function FloatingNavbar() {
               background: 'var(--clr-amber)',
             }}
           >
-            Donate Now
+            Support HAND
           </Link>
         </div>
       )}

@@ -7,10 +7,10 @@ export default function WebsiteSchema() {
 
     url: "https://www.handngo.org",
 
-    name: "HAND NGO",
+    name: "HAND — Human Action for Need and Development",
 
     description:
-      "HAND NGO is a nonprofit organization working in Climate Change, education, livelihoods, women empowerment, healthcare and community development.",
+      "HAND describes work in livelihood skills, education, rural development, and climate-related initiatives.",
 
     publisher: {
       "@id": "https://www.handngo.org/#organization",

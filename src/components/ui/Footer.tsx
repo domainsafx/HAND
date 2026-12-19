@@ -17,8 +17,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Image src="/logo_bg_2.png" alt="HAND" width={120} height={120} className="mb-5 " />
             <p className="text-white/50 text-sm leading-relaxed max-w-sm mb-6">
-              HAND — Human Action for Need and Development works to create sustainable,
-              community-led change across rural India through livelihood, climate, and education programs.
+              HAND (Human Action for Need and Development) describes work in livelihood skills, education, rural development, and climate-related initiatives.
             </p>
             <div className="flex gap-3">
               {[
@@ -31,6 +30,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener"
+                  aria-label={`HAND on ${href.includes('linkedin') ? 'LinkedIn' : href.includes('instagram') ? 'Instagram' : 'YouTube'}`}
                   className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110"
                   style={{ background: 'rgba(255,255,255,0.08)' }}
                 >
@@ -38,6 +38,9 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+            <a href="mailto:hello@handngo.org" className="text-white/60 text-sm hover:text-white hover:underline">
+              hello@handngo.org
+            </a>
           </div>
 
           {/* Quick links */}
@@ -48,7 +51,7 @@ export default function Footer() {
                 { name: 'Home', href: '/' },
                 { name: 'About Us', href: '/about-us' },
                 { name: 'Contact', href: '/contact' },
-                { name: 'Donate', href: '/donate' },
+                { name: 'Support HAND', href: '/donate' },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-white/50 text-sm hover:text-white transition-colors">
@@ -66,7 +69,7 @@ export default function Footer() {
               {[
                 { name: 'Livelihood', href: '/domains/livelihood' },
                 { name: 'Climate Change', href: '/domains/climate-change' },
-                // { name: 'Education', href: '/domains/education' },
+                { name: 'Education', href: '/domains/education' },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-white/50 text-sm hover:text-white transition-colors">
@@ -100,7 +103,7 @@ export default function Footer() {
           style={{ borderTop: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.3)' }}
         >
           <span>© {year} HAND — Human Action for Need and Development. All rights reserved.</span>
-          <span>Registered NGO · 80G Tax Exempt · Made with ❤️ for Rural India</span>
+          <span>HAND — Human Action for Need and Development</span>
         </div>
       </div>
     </footer>

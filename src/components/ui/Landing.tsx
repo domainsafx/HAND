@@ -7,17 +7,17 @@ import Link from 'next/link'
 const slides = [
   {
     src: '/livelihood/vistarakulu_plates.png',
-    alt: 'Livelihood Programs',
+    alt: 'Leaf plates made during HAND livelihood training',
     tag: 'Livelihood',
-    headline: ['Empowering', 'Rural Women', 'to Thrive'],
-    sub: 'Creating sustainable income through tailoring, handicrafts, and micro-enterprise development.',
+    headline: ['Practical skills', 'for stronger', 'livelihoods'],
+    sub: 'HAND describes livelihood training in tailoring, leaf-plate making, and digital media for women and young people.',
   },
   {
     src: '/climate/1.png',
-    alt: 'Climate Programs',
+    alt: 'Community members at a HAND climate activity',
     tag: 'Climate Change',
-    headline: ['Protecting', 'Our Planet', 'Together'],
-    sub: 'Addressing climate change through sustainable practices and community-based conservation.',
+    headline: ['Community-led', 'climate action', 'starts locally'],
+    sub: 'HAND promotes leaf plates as an alternative to disposable plastic and connects the work with livelihood skills.',
   },
 ]
 
@@ -39,7 +39,7 @@ export default function LandingSection() {
   const slide = slides[current]
 
   return (
-    <section id="home-section" className="relative min-h-screen overflow-hidden flex items-end pb-20">
+    <section id="home-section" className="relative min-h-screen overflow-hidden flex items-end pb-20" aria-roledescription="carousel">
       {/* Background images */}
       {slides.map((s, i) => (
         <div
@@ -85,11 +85,11 @@ export default function LandingSection() {
               transition: 'opacity 0.5s, transform 0.5s',
             }}
           >
-            {/* {slide.headline.map((line, i) => (
+            {slide.headline.map((line, i) => (
               <span key={i} className="block">
                 {i === 1 ? <em style={{ fontStyle: 'italic', color: '#E8A55C' }}>{line}</em> : line}
               </span>
-            ))} */}
+            ))}
           </h1>
 
           {/* Sub */}
@@ -107,17 +107,17 @@ export default function LandingSection() {
           {/* CTAs */}
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/donate"
+              href="/domains/livelihood"
               className="px-7 py-3.5 rounded-full text-sm font-600 transition-all hover:scale-105"
               style={{ background: 'var(--clr-amber)', color: 'white' }}
             >
-              Donate Now
+              Explore Programs
             </Link>
             <Link
-              href="/about-us"
+              href="/contact"
               className="px-7 py-3.5 rounded-full text-sm font-600 border border-white/40 text-white transition-all hover:bg-white/10"
             >
-              Learn More →
+              Contact HAND
             </Link>
           </div>
         </div>
@@ -128,6 +128,9 @@ export default function LandingSection() {
             <button
               key={i}
               onClick={() => { setCurrent(i); setWordVisible(true) }}
+              aria-label={`Show ${slides[i].tag} slide`}
+              aria-pressed={i === current}
+              type="button"
               className="h-1 rounded-full transition-all duration-500"
               style={{
                 width: i === current ? 32 : 12,

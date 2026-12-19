@@ -1,4 +1,3 @@
-'use client'
 import Image from 'next/image'
 
 interface PageHeroProps {
@@ -22,39 +21,37 @@ export default function PageHero({
     <section
       className="relative min-h-screen lg:h-screen overflow-hidden flex items-center px-6 lg:px-10"
       style={{
-        backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
         backgroundColor: !backgroundImage
           ? dark
             ? 'var(--clr-charcoal)'
             : 'var(--clr-cream)'
           : undefined,
-        backgroundSize: 'cover',
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'center top', // Better on mobile
       }}
     >
       {/* Background Overlay */}
       {backgroundImage && (
         <Image
           src={backgroundImage}
-          alt={title}
+          alt=""
+          aria-hidden="true"
           fill
           priority
           className="object-cover"
         />
       )}
+      {backgroundImage && <div aria-hidden="true" className="absolute inset-0 z-[1] bg-black/45" />}
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <span
           className="eyebrow"
           style={{
-            color: backgroundImage || dark ? '#2c2920' : undefined,
+            color: backgroundImage || dark ? '#F5C98A' : undefined,
           }}
         >
           {eyebrow}
         </span>
 
-        {/* <h1
+        <h1
           className="mt-4 max-w-2xl"
           style={{
             fontFamily: "'Playfair Display', serif",
@@ -72,18 +69,18 @@ export default function PageHero({
               <em
                 style={{
                   fontStyle: 'italic',
-                  color: 'var(--clr-amber)',
+                  color: 'var(--clr-amber-light, #E8A55C)',
                 }}
               >
                 {titleAccent}
               </em>
             </>
           )}
-        </h1> */}
+        </h1>
 
         {subtitle && (
           <p
-            className="mt-60 max-w-xl text-base leading-relaxed"
+            className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed"
             style={{
               color:
                 backgroundImage || dark

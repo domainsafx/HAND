@@ -1,81 +1,95 @@
 [
   {
     "id": "livelihood",
-    "heroImage": "/livelihood/vistarakulu_plates.png",
-    "heroTitle": "Livelihood",
-    "heroSubtitle": "Creating livelihoods, cultivating confidence",
-    "heroButtonText": "Explore Programs",
-    "heroButtonLink": "/donate",
-    "overviewTitle": "Empowering Livelihoods",
-    "overviewDescription": "At HAND, our livelihood development programs are designed to create sustainable income opportunities and foster long-term financial independence among women and youth in rural communities. Our approach focuses not only on technical training but also on building leadership, financial literacy, and digital readiness - ensuring that beneficiaries are self-reliant, skilled for the future, and resilient to socio-economic challenges.",
-    "whatWeDoDescription": "By equipping participants with practical skills in areas such as tailoring, handicrafts, digital media training, and micro-enterprise development, we help them confidently step into the workforce or start their own income-generating ventures.",
+    "heroImage": "/ourwork/plates1.jpg",
+    "heroTitle": "Livelihood Skills",
+    "heroSubtitle": "Practical training for women and young people, including leaf-plate making, tailoring, and digital media skills.",
+    "heroButtonText": "Ask About Programs",
+    "heroButtonLink": "/contact",
+    "overviewTitle": "Skills connected to opportunity",
+    "overviewDescription": "HAND describes its livelihood work as practical skill development for women and youth in rural communities. The focus includes tailoring, handicrafts, digital media, and micro-enterprise development.",
+    "whatWeDoDescription": "Program descriptions supplied by HAND include hands-on Vistaraku leaf-plate training and digital technology and media training. The material describes learning steps and program aims; it does not provide audited participant counts or income outcomes.",
     "overviewCards": [
       {
-        "id": "sustainable-livelihoods",
-        "title": "Sustainable Livelihoods",
-        "description": "Creating green jobs for rural women through the production of biodegradable leaf plates.",
-        "image": "/livelihood/sustainable_livelihood.jpg",
-        "fullDescription": "The leaf plate initiative goes beyond environmental conservation by creating sustainable livelihood opportunities for rural women and economically disadvantaged communities. HAND provides training, production support, quality guidance, and market linkages that enable women to manufacture high-quality biodegradable leaf plates from locally available natural resources.\n\nThis initiative allows women to earn a stable income while working within their own communities, improving household financial security and increasing economic independence. It also strengthens local entrepreneurship, promotes skill development, and encourages the use of renewable resources without harming forests. By connecting environmental sustainability with inclusive economic development, HAND creates a model where protecting nature and improving livelihoods go hand in hand, empowering communities while building a greener and more resilient future."
+        "id": "vistaraku-training",
+        "title": "Vistaraku Leaf-Plate Training",
+        "description": "A hands-on program for rural women to learn leaf-plate production using locally available leaves.",
+        "fullDescription": "HAND's supplied program description covers leaf collection, cleaning, processing, stitching, and finishing. The training focuses on producing eco-friendly leaf plates, known locally as Vistaraku. HAND also describes market-linkage and micro-enterprise guidance as part of its intended support. Locations, dates, participant numbers, and verified income outcomes have not been provided.",
+        "image": "/ourwork/plates1.jpg"
       },
       {
-        "id": "digital-udaan",
-        "title": "Digital Udaan",
-        "description": "Empowering women and youth through digital literacy, technology skills, and online opportunities.",
-        "fullDescription": "Digital Udaan bridges the digital divide by equipping women and young people with essential computer skills, internet literacy, digital payments, online safety awareness, and access to government services. Participants learn how to leverage technology for education, employment, entrepreneurship, and communication, enabling them to confidently participate in today's digital economy.",
-        "image": "/images/digital_udaan.jpg"
+        "id": "digital-media-training",
+        "title": "Digital Technology & Media Training",
+        "description": "Practical learning in content creation, photography, videography, video editing, and digital marketing.",
+        "fullDescription": "HAND's supplied program description says participants practice content creation, photography, videography, video editing, and digital marketing. The description identifies these as skills for employment and creative work; it does not provide cohort dates, placement records, or measured income results.",
+        "image": "/ourwork/digital_udaan2.jpg"
       },
       {
         "id": "tailoring",
-        "title": "Tailoring & Fashion Design",
-        "description": "Helping women build careers and businesses through tailoring and garment-making skills.",
-        "fullDescription": "Our Tailoring & Fashion Design program provides practical training in stitching, garment construction, embroidery, alterations, and fashion design. Women gain the confidence to start home-based businesses, secure employment opportunities, and generate sustainable income for their families. The initiative promotes financial independence while nurturing creativity and entrepreneurship.",
-        "image": "/livelihood/tailoring.jpg"
-      },
-      {
-        "id": "financial-literacy",
-        "title": " Entrepreneurship",
-        "description": "Building entrepreneurial skills and financial confidence among women.",
-        "fullDescription": "This program focuses on savings, budgeting, banking services, digital payments, self-help group management, government schemes, and business planning. Women learn how to make informed financial decisions, manage enterprises effectively, and achieve long-term economic independence.",
-        "image": "/livelihood/entreprenuer.jpg"
+        "title": "Tailoring Skills",
+        "description": "The supplied organizational material lists tailoring as a livelihood skill area.",
+        "fullDescription": "HAND's supplied organizational content identifies tailoring and garment-making skills as part of its livelihood focus. A current course schedule, location, duration, and enrollment details have not been supplied.",
+        "image": "/gallery/grama_shakti_1.jpg"
       }
-    ],
-    "marqueeImages": [
-      "/ourwork/tailor2.jpg",
-      "/ourwork/munnangi1.jpg",
-      "/ourwork/kolakaluru6.jpg",
-      "/ourwork/gudivada1.jpg",
-      "/ourwork/digital_udaan2.jpg"
     ]
   },
   {
     "id": "climate-change",
     "heroImage": "/climate/1.png",
-    "heroTitle": "Climate Change",
-    "heroSubtitle": "Our Commitment to Eco-Friendly Leaf Plate Making",
-    "heroButtonText": "Support Climate Change",
-    "heroButtonLink": "/donate",
-    "overviewTitle": "Climate Change",
-    "overviewDescription": "Climate change is one of the most pressing global challenges of our time. Rising temperatures, unpredictable weather patterns, deforestation, and increasing plastic pollution are all contributing to serious environmental damage. A major yet often overlooked cause of this problem is single-use plastic, especially plastic plates and disposable tableware that take hundreds of years to decompose.",
-    "whatWeDoDescription": "By encouraging the use of eco-friendly leaf plates, we aim to reduce plastic waste and environmental pollution, lower carbon footprint and greenhouse gas emissions, promote sustainable livelihoods through leaf plate making projects, support circular economy and zero-waste practices, and raise awareness about climate change and responsible consumption.",
+    "heroTitle": "Climate & Environment",
+    "heroSubtitle": "HAND describes eco-friendly leaf-plate making as a way to support sustainable livelihoods and reduce reliance on single-use plastics.",
+    "heroButtonText": "Ask About This Work",
+    "heroButtonLink": "/contact",
+    "overviewTitle": "Leaf plates and responsible consumption",
+    "overviewDescription": "HAND's supplied climate-program copy focuses on disposable plastic tableware and promotes biodegradable leaf plates as an alternative. The organization describes leaf-plate making as a livelihood activity connected to environmental awareness.",
+    "whatWeDoDescription": "The stated aims include reducing plastic waste, promoting responsible consumption, and connecting sustainable products with livelihood skills. These are program aims; no measured waste reduction, emissions, or tree-planting totals have been provided.",
     "overviewCards": [
       {
         "id": "leaf-plates",
         "title": "Eco-Friendly Leaf Plates",
-        "description": "Leaf plates, made from naturally fallen leaves such as sal & palash or sal leaves, are 100% biodegradable, compostable, and plastic-free.",
-        "image": "/livelihood/leaf_plates.jpeg",
-        "fullDescription": "HAND promotes the production and use of eco-friendly leaf plates as a sustainable alternative to disposable plastic and thermocol tableware. These plates are handcrafted using naturally fallen Sal, Palash, and other locally available leaves, ensuring that no trees are cut during the collection process. The leaves are carefully cleaned, stitched, and heat-pressed into durable plates suitable for serving food at homes, restaurants, events, and community gatherings.\n\nUnlike plastic products that remain in the environment for hundreds of years, leaf plates naturally decompose within a few months and enrich the soil as organic matter. Their production requires minimal energy, generates almost no waste, and significantly reduces environmental pollution. By encouraging the adoption of biodegradable leaf plates, HAND supports cleaner communities, promotes sustainable consumption, and contributes to reducing the harmful impact of single-use plastics on ecosystems."
+        "description": "Vistaraku plates are made through a practical process that includes collecting, preparing, stitching, and finishing leaves.",
+        "fullDescription": "HAND's program material describes training rural women in leaf collection, cleaning, processing, stitching, and finishing. It presents leaf plates as a biodegradable alternative to disposable plastic tableware. Any environmental benefit is an intended contribution; HAND has not supplied measured impact figures for this page.",
+        "image": "/ourwork/plates1.jpg"
       },
       {
-        "id": "environmental-conservation",
-        "title": "Environmental Conservation",
-        "description": "Protecting ecosystems through tree plantation, biodiversity conservation, waste management, and community-driven environmental initiatives.",
-        "image": "/climate/reduce_plastic.jpeg",
-        "fullDescription": "Environmental conservation is at the heart of HAND's commitment to building healthier, greener, and more resilient communities. We work alongside local communities, schools, volunteers, and partner organizations to protect natural resources, restore degraded ecosystems, and promote sustainable environmental practices. Our initiatives include tree plantation drives, biodiversity conservation, waste management awareness, water resource protection, and campaigns that encourage responsible use of natural resources.\n\nBy educating communities about the importance of preserving forests, reducing pollution, conserving water, and protecting wildlife, HAND empowers individuals to become active stewards of the environment. We believe that lasting environmental change begins with community participation and awareness. Through collaborative action, sustainable practices, and climate-conscious development, we strive to create cleaner surroundings, healthier ecosystems, and a sustainable future for generations to come."
+        "id": "community-awareness",
+        "title": "Community Tree Planting",
+        "description": "A photograph in HAND's supplied image collection shows a community member and children planting a young tree.",
+        "fullDescription": "The available photo shows a tree-planting activity. HAND has not supplied its date, location, project name, number of trees, or follow-up survival information, so no outcome figures are stated here.",
+        "image": "/ourwork/climate.jpeg"
       }
-    ],
-    "marqueeImages": [
-      "/ourwork/health.png",  "/ourwork/food2.png",
-  "/ourwork/climate.jpeg","/ourwork/food4.png"
+    ]
+  },
+  {
+    "id": "education",
+    "heroImage": "/ourwork/school1.jpg",
+    "heroTitle": "Education & Child Development",
+    "heroSubtitle": "Learning support and future-ready skills for children in rural and underserved communities.",
+    "heroButtonText": "Ask About Education Programs",
+    "heroButtonLink": "/contact",
+    "overviewTitle": "Learning opportunities for children",
+    "overviewDescription": "HAND's supplied education content describes inclusive learning opportunities that support children's academic, social, emotional, and creative growth. It identifies academic support, digital-learning exposure, educational materials, and school-infrastructure improvements as areas of work.",
+    "whatWeDoDescription": "The source material also describes adolescence education, hands-on STEM, AI and robotics learning, and spoken-English practice. The page does not make claims about a specific school, cohort, date, or learning outcome because those records were not supplied.",
+    "overviewCards": [
+      {
+        "id": "education-child-development",
+        "title": "Education & Child Development",
+        "description": "Supportive learning environments, academic support, digital-learning exposure, and educational materials.",
+        "fullDescription": "HAND's supplied program description emphasizes child-centered learning and collaboration with schools, teachers, and parents. It names academic support, digital-learning exposure, educational materials, and school-infrastructure improvements as areas of work. Current school partners, schedules, and results have not been provided.",
+        "image": "/ourwork/school1.jpg"
+      },
+      {
+        "id": "adolescence-education",
+        "title": "Adolescence Education",
+        "description": "The supplied material describes safe conversations about social changes and substance-abuse risks.",
+        "fullDescription": "HAND's supplied content describes helping students understand substance-abuse risks and practice informed, healthy choices in a safe setting. It does not provide a curriculum, delivery dates, school names, or evaluation data."
+      },
+      {
+        "id": "stem-and-communication",
+        "title": "STEM, AI, Robotics & Spoken English",
+        "description": "The supplied material lists hands-on STEM, AI and robotics learning, alongside spoken-English practice.",
+        "fullDescription": "HAND's supplied content describes workshops, coding sessions, maker spaces, project-based STEM learning, and interactive spoken-English activities. The specific curriculum, locations, dates, and student outcomes still need confirmation from HAND."
+      }
     ]
   }
 ]

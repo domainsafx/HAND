@@ -37,21 +37,16 @@ export default function AboutSection() {
 
           {/* Left — text */}
           <div ref={leftRef} className="reveal reveal-left">
-            <span className="eyebrow">Our Mission</span>
+            <span className="eyebrow">About HAND</span>
             <h2 className="display-heading text-4xl md:text-5xl mt-4 mb-6">
-              Transforming lives<br />
-              <em style={{ color: 'var(--clr-earth)', fontStyle: 'italic' }}>one village at a time</em>
+              Empowering people.<br />
+              <em style={{ color: 'var(--clr-earth)', fontStyle: 'italic' }}>Enabling development.</em>
             </h2>
             <p className="text-gray-600 leading-relaxed mb-6 text-base">
-              HAND — Human Action for Need and Development is a grassroots NGO
-              dedicated to creating lasting change in rural India. We work at the
-              intersection of livelihood, climate resilience, and community empowerment
-              to build a self-sufficient future for every village we serve.
+              HAND (Human Action for Need and Development) works with underserved communities through skill development, rural development, education, livelihood generation, and climate-related initiatives. The organization says its work focuses especially on women and young people.
             </p>
             <p className="text-gray-600 leading-relaxed mb-8 text-base">
-              Founded on the belief that sustainable change comes from within communities,
-              we combine evidence-based programs with deep local partnerships to ensure
-              our work endures long after we leave.
+              HAND&apos;s stated mission is to enable inclusive and sustainable development by strengthening livelihoods, fostering resilience, advancing education and health, and supporting marginalized communities to become self-reliant.
             </p>
 
             <div className="flex gap-4 flex-wrap">
@@ -60,7 +55,7 @@ export default function AboutSection() {
                 className="px-6 py-3 rounded-full text-sm font-600 text-white transition-all hover:scale-105"
                 style={{ background: 'var(--clr-earth)' }}
               >
-                Our Story →
+                About HAND
               </a>
               <a
                 href="/donate"
@@ -76,20 +71,16 @@ export default function AboutSection() {
           <div ref={rightRef} className="reveal reveal-right">
             <div className="grid grid-cols-2 gap-4">
               <div className="relative h-52 rounded-2xl overflow-hidden">
-                <Image src="/images/meeting1.jpg" alt="Community work" fill className="object-cover" />
+                <Image src="/images/meeting1.jpg" alt="HAND team members at a community meeting" fill className="object-cover" />
               </div>
               <div className="relative h-52 rounded-2xl overflow-hidden mt-8">
-                <Image src="/ourwork/food1.png" alt="Food donation" fill className="object-cover" />
+                <Image src="/ourwork/food1.png" alt="Food items prepared for community distribution" fill className="object-cover" />
               </div>
               <div className="relative h-52 rounded-2xl overflow-hidden -mt-4">
-                <Image src="/images/gudivada.jpg" alt="Community meeting" fill className="object-cover" />
+                <Image src="/images/gudivada.jpg" alt="Community members at a HAND program" fill className="object-cover" />
               </div>
-              <div
-                className="h-52 rounded-2xl flex flex-col items-center justify-center text-white -mt-12 p-6"
-                style={{ background: 'var(--clr-earth)' }}
-              >
-                <span className="text-5xl font-800" style={{ fontFamily: "'Playfair Display', serif" }}>3+</span>
-                <span className="text-sm mt-2 text-center opacity-80 font-500 tracking-wide uppercase">Years of Impact</span>
+              <div className="relative h-52 rounded-2xl overflow-hidden -mt-12">
+                <Image src="/ourwork/school1.jpg" alt="A school gathering with a HAND program banner" fill className="object-cover rounded-2xl" />
               </div>
             </div>
           </div>
@@ -104,18 +95,18 @@ export default function AboutSection() {
             {[
               {
                 icon: Sprout,
-                title: 'Community-Led',
-                desc: 'Every program is co-designed with the communities we serve, ensuring local ownership and long-term sustainability.',
+                title: 'Community Participation',
+                desc: 'HAND describes community participation as a foundation for its development work.',
               },
               {
                 icon: ChartColumn,
-                title: 'Evidence-Based',
-                desc: 'We measure what matters tracking real outcomes that translate into meaningful improvement in daily lives.',
+                title: 'Capacity Building',
+                desc: 'The organization focuses on skills, knowledge, and opportunities that support self-reliance.',
               },
               {
                 icon: Handshake,
-                title: 'Partnership-Driven',
-                desc: 'Working with CSR partners, government bodies, and local leaders to maximize our collective reach and impact.',
+                title: 'Collaboration',
+                desc: 'HAND identifies collaboration with stakeholders, government bodies, corporate partners, and local communities as part of its approach.',
               },
             ].map((v, i) => (
               <div key={i} className="flex flex-col gap-3">
