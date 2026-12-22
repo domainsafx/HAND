@@ -76,13 +76,13 @@ export default function FloatingNavbar() {
             Livelihood
           </Link>
 
-          <Link
+          {/* <Link
             href="/digital-udaan"
             className="text-sm font-500 transition-colors hover:text-amber-600"
             style={{ color: scrolled ? '#1A1A1A' : 'white' }}
           >
             Digital Udaan
-          </Link>
+          </Link> */}
 
           <Link
             href="/gallery"
