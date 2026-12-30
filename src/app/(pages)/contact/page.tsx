@@ -10,6 +10,7 @@ import {
   YoutubeIcon,
   MapPin,
   Mail,
+  Globe,
 } from 'lucide-react'
 
 export default function Contact() {
@@ -17,7 +18,6 @@ export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
-  const [submitError, setSubmitError] = useState('')
 
   const handleChange = (field: string, value: string) =>
     setFormData((p) => ({ ...p, [field]: value }))
@@ -28,8 +28,8 @@ export default function Contact() {
     if (!formData.name.trim()) newErrors.name = 'Name is required'
     if (!formData.phone.trim()) {
       newErrors.phone = 'Phone number is required'
-    } else if (!/^(?:\+?91[\s-]?)?[6-9]\d{9}$/.test(formData.phone.replace(/[\s()-]/g, ''))) {
-      newErrors.phone = 'Enter a valid Indian phone number'
+    } else if (!/^\d{10}$/.test(formData.phone)) {
+      newErrors.phone = 'Phone number must be exactly 10 digits'
     }
     if (!formData.email.trim()) newErrors.email = 'Email is required'
     if (!formData.subject.trim()) newErrors.subject = 'Subject is required'
@@ -37,7 +37,6 @@ export default function Contact() {
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return
     try {
-      setSubmitError('')
       setLoading(true)
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -48,8 +47,8 @@ export default function Contact() {
       if (!res.ok) throw new Error(data.message)
       setSent(true)
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
-    } catch {
-      setSubmitError('We could not send your message. Please try again or email hello@handngo.org.')
+    } catch (err) {
+      alert('Something went wrong. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -207,16 +206,14 @@ export default function Contact() {
               >
                 <div className="text-5xl mb-4">✉️</div>
                 <h3 className="text-white font-700 text-xl mb-2">Message Sent!</h3>
-                <p className="text-white/70 text-sm">Your message has been sent to HAND.</p>
+                <p className="text-white/70 text-sm">We'll get back to you within 2 business days.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="rounded-3xl p-8 space-y-5 bg-white" style={{ boxShadow: '0 4px 30px rgba(0,0,0,0.06)' }}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Full Name *</label>
+                    <label className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Full Name *</label>
                     <input
-                      id="contact-name"
-                      required
                       className={inputClass}
                       style={inputStyle}
                       value={formData.name}
@@ -226,10 +223,8 @@ export default function Contact() {
                     {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Email *</label>
+                    <label className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Email *</label>
                     <input
-                      id="contact-email"
-                      required
                       type="email"
                       className={inputClass}
                       style={inputStyle}
@@ -241,11 +236,8 @@ export default function Contact() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="contact-phone" className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Phone *</label>
+                  <label className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Phone</label>
                   <input
-                    id="contact-phone"
-                    required
-                    type="tel"
                     className={inputClass}
                     style={inputStyle}
                     value={formData.phone}
@@ -254,10 +246,8 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                    <label htmlFor="contact-subject" className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Subject *</label>
+                  <label className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Subject *</label>
                   <input
-                      id="contact-subject"
-                      required
                     className={inputClass}
                     style={inputStyle}
                     value={formData.subject}
@@ -267,10 +257,8 @@ export default function Contact() {
                   {errors.subject && <p className="text-red-500 text-xs mt-1">{errors.subject}</p>}
                 </div>
                 <div>
-                    <label htmlFor="contact-message" className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Message *</label>
+                  <label className="block text-xs font-600 text-gray-500 mb-2 uppercase tracking-wider">Message *</label>
                   <textarea
-                      id="contact-message"
-                      required
                     className={inputClass}
                     style={{ ...inputStyle, resize: 'none' }}
                     rows={5}
@@ -280,8 +268,6 @@ export default function Contact() {
                   />
                   {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
                 </div>
-                {submitError && <p role="alert" className="text-sm text-red-700" aria-live="polite">{submitError}</p>}
-                <p className="text-xs text-gray-500">When you submit this form, HAND uses your details to respond. See the <a href="/privacy-policy" className="underline">Privacy Policy</a>.</p>
                 <button
                   type="submit"
                   disabled={loading}

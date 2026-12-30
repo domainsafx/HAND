@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "HAND (Human Action for Need and Development) supports community development through livelihood skills, education, and sustainable practices such as eco-friendly leaf-plate making.",
+    "HAND NGO is a nonprofit organization dedicated to empowering communities through Climate Change, sustainable livelihoods, education, women empowerment, healthcare, and community development across India.",
 
   applicationName: "HAND NGO",
 
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 
     images: [
       {
-      url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "HAND NGO - Human Action for Need and Development",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     description:
       "Empowering communities through Climate Change, education, women empowerment and sustainable development.",
 
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
 
   icons: {
@@ -82,7 +82,12 @@ export const metadata: Metadata = {
       { url: "/favicon.ico" },
       {
         url: "/favicon-96x96.png",
-        sizes: "96x96",
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        url: "/favicon-96x96.png",
+        sizes: "32x32",
         type: "image/png",
       },
     ],
@@ -107,13 +112,16 @@ export default function RootLayout({
         <OrganizationSchema />
         <WebsiteSchema />
         {children}
-        <Script
-          id="google-adsense"
+        {/* <Script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251062339725063"
+          src="https://googlesyndication.com"
           crossOrigin="anonymous"
           strategy="afterInteractive"
-        />
+        /> */}
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251062339725063"
+          crossOrigin="anonymous"></script>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251062339725063"
+          crossOrigin="anonymous"></script>
       </body>
     </html>
   );

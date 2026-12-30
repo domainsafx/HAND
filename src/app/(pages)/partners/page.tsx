@@ -3,28 +3,46 @@ import Footer from '@/components/ui/Footer'
 import PageHero from '@/components/ui/PageHero'
 import Image from 'next/image'
 import {
+  ChartNoAxesCombined,
+  BadgeCheck,
   Users,
+  Leaf,
+  Receipt,
   Handshake,
-  BookOpen,
 } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Partners() {
   const benefits = [
     {
-      icon: BookOpen,
-      title: 'Program areas',
-      desc: 'HAND describes work in livelihood skills, education, rural development, and climate-related initiatives.',
+      icon: ChartNoAxesCombined,
+      title: 'Measurable Impact',
+      desc: 'Detailed impact reports and on-ground data aligned with your CSR goals and SDG targets.',
+    },
+    {
+      icon: BadgeCheck,
+      title: 'Brand Visibility',
+      desc: 'Co-branded initiatives, digital and field-level presence across our programs.',
     },
     {
       icon: Users,
-      title: 'Community participation',
-      desc: 'The organization identifies local communities and community participation as part of its approach.',
+      title: 'Employee Engagement',
+      desc: 'Structured volunteering programs for your teams with meaningful field experiences.',
+    },
+    {
+      icon: Leaf,
+      title: 'ESG Alignment',
+      desc: 'Programs designed around Environment, Social, and Governance frameworks.',
+    },
+    {
+      icon: Receipt,
+      title: '80G Tax Benefits',
+      desc: 'All CSR donations are fully eligible for tax benefits under the Income Tax Act.',
     },
     {
       icon: Handshake,
-      title: 'Start a conversation',
-      desc: 'Contact HAND to discuss a possible collaboration and confirm the current scope, location, and next steps.',
+      title: 'Long-term Partnership',
+      desc: 'We co-design programs, set milestones, and adapt based on community feedback.',
     },
   ]
 
@@ -40,7 +58,7 @@ export default function Partners() {
         eyebrow="Corporate Partnerships"
         title="Build Impact"
         titleAccent="Together"
-        subtitle="Contact HAND to discuss collaboration around its livelihood, education, and climate-related work."
+        subtitle="Partner with HAND to fulfill your CSR mandate while creating measurable, sustainable change in rural India."
          backgroundImage="/images/partner.png"
       />
 
@@ -49,7 +67,7 @@ export default function Partners() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="text-center mb-16">
             <span className="eyebrow">Why Partner With Us</span>
-            <h2 className="display-heading text-3xl md:text-4xl mt-4">Ways to explore collaboration</h2>
+            <h2 className="display-heading text-3xl md:text-4xl mt-4">What you gain</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {benefits.map((b) => (
@@ -76,7 +94,7 @@ export default function Partners() {
       <section className="section-pad" style={{ background: 'white' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-10 text-center">
           <span className="eyebrow">Our Partners</span>
-          <h2 className="display-heading text-3xl md:text-4xl mt-4 mb-12">Organizations shown in HAND&apos;s partner materials</h2>
+          <h2 className="display-heading text-3xl md:text-4xl mt-4 mb-12">Trusted by leading organizations</h2>
           <div className="flex flex-wrap justify-center items-center gap-8">
             {partners.map((p) => (
               <Link key={p.name} href={p.url} target="_blank" rel="noopener"
@@ -95,7 +113,7 @@ export default function Partners() {
             Ready to make an impact?
           </h2>
           <p className="text-white/70 mb-8 leading-relaxed">
-            Contact HAND to discuss its current programs, possible areas of collaboration, and any supporting information you need.
+            Let&apos;s design a partnership that meets your CSR goals and creates real change on the ground.
           </p>
           <Link href="/contact" className="inline-block px-8 py-3.5 rounded-full text-sm font-600 transition-all hover:scale-105 text-white" style={{ background: 'var(--clr-amber)' }}>
             Start a Conversation →

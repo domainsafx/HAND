@@ -14,7 +14,7 @@ export function generateMetadata({
   title,
   description,
   path = "",
-  image = "/og-image.png",
+  image = "/og-image.jpg",
 }: SEOProps): Metadata {
   const url = `${SITE_URL}${path}`;
 
