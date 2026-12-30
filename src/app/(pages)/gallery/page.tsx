@@ -84,9 +84,6 @@ const images = [
     '/ourwork/climate.jpeg',
 
     // Food Distribution
-    '/ourwork/food1.png',
-    '/ourwork/food2.png',
-    '/ourwork/food3.png',
     '/ourwork/food4.png',
 
     // Healthcare
